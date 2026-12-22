@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Mon espace · Younes Moustahsine</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/espace.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%237b6cff'/></svg>" />
+</head>
+<body class="espace">
+  
+  <!-- ===== Connexion ===== -->
+  <main class="login" id="loginView" hidden>
+    <section class="login-side">
+      <a href="/" class="brand"><span class="brand-mark"></span>Younes Moustahsine</a>
+      <img class="login-photo" src="assets/younes.jpg" alt="" />
+      <h1>Votre espace</h1>
+      <p class="lead">Les demandes des clients, les conversations de votre assistant et ses consignes, au même endroit.</p>
+    </section>
+    <section class="login-main">
+      <form id="loginForm" class="form login-form panel">
+        <h2>Se connecter</h2>
+        <label>E-mail<input type="email" id="loginEmail" autocomplete="username" required /></label>
+        <label>Mot de passe<input type="password" id="loginPassword" autocomplete="current-password" required /></label>
+        <button class="btn btn-primary" type="submit">Se connecter</button>
+        <p class="form-msg err" id="loginMsg" role="alert"></p>
+        <p class="muted small">Identifiants définis dans le fichier .env du serveur (OWNER_EMAIL et OWNER_PASSWORD).</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== Tableau de bord ===== -->
+  <div class="dash on-light" id="dashView" hidden>
+    <header class="dash-top">
+      <div class="dash-brand">
+        <img class="dash-photo" src="assets/younes.jpg" alt="" />
+        <div><b>Mon espace</b><small id="aiStatus"></small></div>
+      </div>
+      <nav class="dash-tabs" role="tablist" aria-label="Sections de l'espace">
+        <button role="tab" data-view="requests" aria-selected="true">Demandes <span class="pill" id="badgeRequests"></span></button>
+        <button role="tab" data-view="conversations" aria-selected="false">Conversations <span class="pill" id="badgeConv"></span></button>
+        <button role="tab" data-view="brief" aria-selected="false">Briefing de l'agent</button>
+        <button role="tab" data-view="agents" aria-selected="false">Agents créés</button>
+      </nav>
+      <div class="dash-actions">
+        <a href="/" class="btn btn-ghost btn-sm">Voir le site</a>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">Se déconnecter</button>
+      </div>
+    </header>
+
+    <section class="overview wrap-dash" aria-label="Résumé">
+      <div><b id="ovNew">0</b><span>nouvelles demandes</span></div>
+      <div><b id="ovMeet">0</b><span>rendez-vous à planifier</span></div>
+      <div><b id="ovPrio">0</b><span>demandes prioritaires</span></div>
+      <div><b id="ovConv">0</b><span>conversations non lues</span></div>
+    </section>
+
+    <!-- Demandes -->
+    <section class="view wrap-dash" id="view-requests">
+      <div class="split">
+        <div class="list-col">
+          <div class="list-tools">
+            <label class="visually-hidden" for="reqFilter">Filtrer</label>
+            <select id="reqFilter">
+              <option value="open">À traiter</option>
+              <option value="nouveau">Nouvelles</option>
+              <option value="en_cours">En cours</option>
+              <option value="traite">Traitées</option>
+              <option value="">Toutes</option>
+            </select>
+          </div>
+          <ul class="item-list" id="reqList"></ul>
+        </div>
+        <article class="detail" id="reqDetail"><p class="muted">Choisissez une demande pour voir le détail.</p></article>
+      </div>
+    </section>
+
+    <!-- Conversations -->
+    <section class="view wrap-dash" id="view-conversations" hidden>
+      <div class="split">
+        <div class="list-col"><ul class="item-list" id="convList"></ul></div>
+        <article class="detail" id="convDetail"><p class="muted">Choisissez une conversation pour lire l'échange entre votre assistant et le visiteur.</p></article>
+      </div>
+    </section>
+
+    <!-- Briefing -->
+    <section class="view wrap-dash" id="view-brief" hidden>
+      <div class="brief-grid">
+        <form class="form brief-form" id="briefForm">
+          <div class="brief-head">
+            <div>
+              <h2>Briefing de l'agent</h2>
+              <p class="muted">Ce que vous écrivez ici, votre assistant l'utilise pour répondre aux visiteurs. Il ne dira rien qui contredise ces consignes.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="briefActive" /><span>Assistant actif</span></label>
+          </div>
+          <label><span>Message d'accueil <small>la première phrase que voit le visiteur</small></span><textarea name="accueil" rows="3" maxlength="600"></textarea></label>
+          <label><span>Présentation <small>comment l'assistant vous présente</small></span><textarea name="presentation" rows="3" maxlength="2000"></textarea></label>
+          <label><span>Offres et services <small>ce que vous voulez mettre en avant en ce moment</small></span><textarea name="offres" rows="4" maxlength="3000"></textarea></label>
+          <label><span>Disponibilités <small>jours, créneaux, délais de réponse</small></span><textarea name="disponibilites" rows="2" maxlength="1000"></textarea></label>
+          <label><span>Tarifs <small>ce qu'il peut dire, ou ne pas dire, sur les prix</small></span><textarea name="tarifs" rows="2" maxlength="1000"></textarea></label>
+          <label><span>Questions fréquentes <small>une question et sa réponse par paragraphe</small></span><textarea name="faq" rows="6" maxlength="6000" placeholder="Travaillez-vous à l'étranger ?&#10;Oui, en visioconférence et sur site si nécessaire."></textarea></label>
+          <label><span>Consignes <small>ton, langues, sujets à éviter</small></span><textarea name="consignes" rows="3" maxlength="2000"></textarea></label>
+          <div class="brief-save">
+            <button class="btn btn-primary" type="submit">Enregistrer le briefing</button>
+            <p class="form-msg" id="briefMsg" role="status"></p>
+          </div>
+        </form>
+        <aside class="brief-test">
+          <h3>Tester avant d'enregistrer</h3>
+          <p class="muted small">L'assistant répond avec le briefing tel qu'il est écrit à gauche, même non enregistré. Rien n'est envoyé aux visiteurs.</p>
+          <div class="console-body" id="testBody" aria-live="polite"></div>
+          <form class="chat-input" id="testForm">
+            <label class="visually-hidden" for="testText">Question de test</label>
+            <input id="testText" placeholder="Posez une question comme un client" autocomplete="off" />
+            <button class="btn btn-primary btn-sm">Envoyer</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Agents -->
+    <section class="view wrap-dash" id="view-agents" hidden>
+      <h2 class="view-title">Agents créés par les visiteurs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nom</th><th>Rôle</th><th>Consignes</th><th>Conversations</th><th>Créé le</th><th></th></tr></thead>
+          <tbody id="agentRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/espace.js"></script>
+</body>
+</html>

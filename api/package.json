@@ -1,0 +1,23 @@
+{
+  "name": "younes-ai-agents-api",
+  "version": "1.0.0",
+  "description": "API du portfolio AI Agent Creator : assistant Groq (Llama), Agent Studio et demandes clients",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "local": "node src/server.js"
+  },
+  "author": "Younes MOUSTAHSINE",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1"
+  }
+}

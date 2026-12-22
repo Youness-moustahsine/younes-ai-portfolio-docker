@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Younes Moustahsine · Agents IA pour les entreprises</title>
+  <meta name="description" content="Younes Moustahsine, ingénieur en IA agentique. Conception, intégration et déploiement d'agents IA qui agissent dans les outils des entreprises, avec validation humaine et traçabilité." />
+  <meta name="theme-color" content="#06080f" />
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><radialGradient id='g' cx='.35' cy='.3' r='.8'><stop offset='0' stop-color='%23fff'/><stop offset='.25' stop-color='%23b9b2ff'/><stop offset='.6' stop-color='%237b6cff'/><stop offset='1' stop-color='%231a1440'/></radialGradient></defs><circle cx='16' cy='16' r='14' fill='url(%23g)'/></svg>" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="scene-veil" id="sceneVeil"></div>
+  <div class="node-labels" id="nodeLabels" aria-hidden="true">
+    <span class="node-label" data-node="erp">ERP</span>
+    <span class="node-label" data-node="crm">CRM</span>
+    <span class="node-label" data-node="mail">E-mail</span>
+    <span class="node-label" data-node="whatsapp">WhatsApp</span>
+    <span class="node-label" data-node="docs">Documents</span>
+    <span class="node-label" data-node="data">Base de données</span>
+    <span class="node-label human" data-node="human">Validation humaine</span>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="brand"><span class="brand-mark"></span>Younes Moustahsine</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#fonctionnement">Fonctionnement</a></li>
+        <li><a href="#simulateur">Cas d'usage</a></li>
+        <li><a href="#expertises">Expertises</a></li>
+        <li><a href="#methode">Méthode</a></li>
+        <li><a href="#apropos">À propos</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary btn-sm">Réserver un échange</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="status"><i></i>Ingénieur en IA agentique · disponible pour de nouveaux projets</p>
+          <h1><span class="grad-text">Des agents IA branchés sur vos systèmes, qui exécutent le travail.</span></h1>
+          <p class="lead">
+            Je conçois et déploie des agents qui lisent vos demandes, agissent dans votre ERP, votre CRM ou votre messagerie,
+            font valider ce qui engage l'entreprise, et rendent compte de chaque action. Construits pour la production, pas pour la démo.
+          </p>
+          <div class="hero-actions">
+            <a href="#simulateur" class="btn btn-primary">Voir un agent au travail</a>
+            <a href="#contact" class="btn btn-ghost">Réserver un échange</a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">Défiler<span></span></div>
+    </section>
+
+    <!-- ===== Fonctionnement : synchronisé avec la scène 3D ===== -->
+    <section id="fonctionnement">
+      <div class="wrap how-intro">
+        <h2>Ce que fait un agent, étape par étape</h2>
+        <p class="lead">Un modèle de langage répond. Un agent agit. Voici le cycle que suit chaque agent que je mets en production.</p>
+      </div>
+      <ol class="wrap how-steps">
+        <li class="how-step" data-step="0">
+          <div class="how-card">
+            <span class="how-num">1</span>
+            <h3>Comprendre la demande</h3>
+            <p>L'agent reçoit un e-mail, un message WhatsApp ou un formulaire. Il identifie l'intention, le client concerné et les informations manquantes.</p>
+            <p class="example">Exemple : « Mon colis n° 4417 n'est pas arrivé, je dois le recevoir avant vendredi. »</p>
+          </div>
+        </li>
+        <li class="how-step" data-step="1">
+          <div class="how-card">
+            <span class="how-num">2</span>
+            <h3>Planifier</h3>
+            <p>Il décompose le travail en étapes et choisit les outils à utiliser, dans les limites que vous avez fixées : ce qu'il peut faire seul, ce qui demande un accord.</p>
+            <p class="example">Retrouver l'envoi, vérifier le statut chez le transporteur, proposer une solution.</p>
+          </div>
+        </li>
+        <li class="how-step" data-step="2">
+          <div class="how-card">
+            <span class="how-num">3</span>
+            <h3>Agir dans vos outils</h3>
+            <p>L'agent consulte et met à jour vos systèmes avec ses propres accès, limités : ERP, CRM, base documentaire, base de données.</p>
+            <p class="example">Lecture de la commande dans l'ERP, suivi transporteur, historique client dans le CRM.</p>
+          </div>
+        </li>
+        <li class="how-step" data-step="3">
+          <div class="how-card">
+            <span class="how-num">4</span>
+            <h3>Faire valider</h3>
+            <p>Dès qu'une action engage l'entreprise (un remboursement, un engagement client, un paiement), l'agent prépare la décision et une personne la valide en un clic.</p>
+            <p class="example">Proposition de réexpédition express : validée par le responsable service client.</p>
+          </div>
+        </li>
+        <li class="how-step" data-step="4">
+          <div class="how-card">
+            <span class="how-num">5</span>
+            <h3>Exécuter et rendre compte</h3>
+            <p>L'agent exécute, répond au client et consigne chaque action dans un journal consultable. Vous savez toujours qui a fait quoi, et pourquoi.</p>
+            <p class="example">Réponse envoyée au client, dossier mis à jour dans le CRM, trace complète de l'échange.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Simulateur par secteur ===== -->
+    <section class="section" id="simulateur">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Un agent au travail, dans votre secteur</h2>
+          <p class="lead">Choisissez un secteur et regardez un agent traiter un cas réel, de la demande au résultat. Chaque étape montre l'outil utilisé et le moment où une personne garde la main.</p>
+        </div>
+        <div class="sim-tabs" role="tablist" aria-label="Secteurs" id="simTabs"></div>
+        <div class="sim panel" id="simPanel" role="tabpanel">
+          <div class="sim-in">
+            <p class="sim-label"><b>Entrée</b> ce que reçoit l'agent</p>
+            <div class="sim-input-card">
+              <p class="from" id="simFrom"></p>
+              <p class="subject" id="simSubject"></p>
+              <p id="simBody"></p>
+            </div>
+            <p class="sim-goal" id="simGoal"></p>
+          </div>
+          <div class="sim-run">
+            <p class="sim-label"><b>Exécution</b> journal de l'agent</p>
+            <ol class="sim-log" id="simLog" aria-live="polite"></ol>
+          </div>
+          <div class="sim-out">
+            <div class="sim-result">
+              <div>
+                <p class="sim-label"><b>Résultat</b></p>
+                <div class="sim-result-card" id="simResultCard">
+                  <h3 id="simResultTitle"></h3>
+                  <p id="simResultText"></p>
+                </div>
+              </div>
+              <div class="sim-meta" id="simMeta"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sim-foot">
+          <span>Scénarios illustratifs, construits à partir de processus courants dans chaque secteur.</span>
+          <button class="btn btn-ghost btn-sm" id="simReplay">Rejouer le scénario</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Expertises ===== -->
+    <section class="section" id="expertises">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ce que je maîtrise, de l'architecture à la production</h2>
+          <p class="lead">Un agent fiable tient à six choses bien faites. Je les prends en charge de bout en bout.</p>
+        </div>
+        <div class="grid-3">
+          <article class="cell">
+            <span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6 7l4 3.5M18 7l-4 3.5M6 17l4-3.5M18 17l-4-3.5"/></svg></span>
+            <h3>Architecture d'agents</h3>
+            <p>Choix du modèle, découpage des rôles, mémoire, outils et règles de décision. Des agents dont chaque action est prévisible et explicable, seuls ou en équipe.</p>
+            <div class="chips"><span class="chip">LangGraph</span><span class="chip">Multi-agents</span><span class="chip">Function calling</span><span class="chip">MCP</span></div>
+          </article>
+          <article class="cell">
+            <span class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></span>
+            <h3>Intégration à vos systèmes</h3>
+            <p>L'agent travaille dans les logiciels de vos équipes, avec des accès dédiés et limités. Pas de nouvel outil à apprendre pour elles.</p>
+            <div class="chips"><span class="chip">ERP</span><span class="chip">CRM</span><span class="chip">WhatsApp Business</span><span class="chip">API internes</span></div>
+          </article>
+          <article class="cell">
+            <span class="glyph"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span>
+            <h3>Connaissance de l'entreprise</h3>
+            <p>Des agents qui s'appuient sur vos procédures, contrats et catalogues, et citent la source de chaque réponse.</p>
+            <div class="chips"><span class="chip">RAG</span><span class="chip">Recherche hybride</span><span class="chip">Bases vectorielles</span></div>
+          </article>
+          <article class="cell">
+            <span class="glyph"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+            <h3>Évaluation et observabilité</h3>
+            <p>Jeux de tests construits avec vos équipes, mesure de la qualité avant chaque mise en service, trace de chaque exécution en production.</p>
+            <div class="chips"><span class="chip">Tests</span><span class="chip">Traces</span><span class="chip">Suivi qualité</span></div>
+          </article>
+          <article class="cell">
+            <span class="glyph"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <h3>Sécurité et gouvernance</h3>
+            <p>Permissions par outil, validation humaine aux étapes sensibles, journal d'audit, choix de l'hébergement des données.</p>
+            <div class="chips"><span class="chip">Humain dans la boucle</span><span class="chip">Audit</span><span class="chip">Hébergement maîtrisé</span></div>
+          </article>
+          <article class="cell">
+            <span class="glyph"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+            <h3>Déploiement et exploitation</h3>
+            <p>Mise en production conteneurisée, dans le cloud ou sur vos serveurs, avec suivi des coûts et des performances.</p>
+            <div class="chips"><span class="chip">Docker</span><span class="chip">Cloud ou sur site</span><span class="chip">Maîtrise des coûts</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Principes ===== -->
+    <section class="section" id="principes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Conçus pour la production</h2>
+          <p class="lead">Quatre règles que chaque agent respecte avant d'être confié à vos équipes.</p>
+        </div>
+        <div class="principles">
+          <div class="principle panel"><div class="mark"></div><h3>Une personne valide ce qui engage</h3><p>Paiements, remboursements, engagements clients : l'agent prépare, une personne décide.</p></div>
+          <div class="principle panel"><div class="mark"></div><h3>Chaque action est tracée</h3><p>Ce que l'agent a lu, décidé et fait est consigné et consultable à tout moment.</p></div>
+          <div class="principle panel"><div class="mark"></div><h3>Vos données restent à vous</h3><p>Accès minimaux, hébergement choisi avec vous, aucune donnée utilisée pour autre chose que votre projet.</p></div>
+          <div class="principle panel"><div class="mark"></div><h3>Mesuré avant d'être étendu</h3><p>Un agent passe ses tests sur vos cas réels avant d'aller plus loin. On étend ce qui a fait ses preuves.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Méthode ===== -->
+    <section class="section" id="methode">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Du premier échange à l'agent en production</h2>
+          <p class="lead">On commence par un cas qui compte, on prouve la valeur, puis on étend.</p>
+        </div>
+        <ol class="timeline">
+          <li><span class="dot">1</span><h3>Diagnostic</h3><p>Avec vos équipes, on cartographie le processus et on choisit le cas d'usage au meilleur rapport valeur / risque.</p></li>
+          <li><span class="dot">2</span><h3>Prototype</h3><p>Un premier agent traite vos vrais dossiers dans un cadre contrôlé. Vous jugez sur pièces.</p></li>
+          <li><span class="dot">3</span><h3>Mise en production</h3><p>Intégration à vos outils, règles de validation, journal d'activité, tests de qualité.</p></li>
+          <li><span class="dot">4</span><h3>Exploitation</h3><p>Suivi de la qualité et des coûts, améliorations, formation des équipes, nouveaux cas d'usage.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Studio ===== -->
+    <section class="section" id="studio">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Essayez : configurez votre propre agent</h2>
+          <p class="lead">Donnez-lui un rôle et des consignes, puis parlez-lui. En deux minutes, vous voyez comment un agent suit des instructions.</p>
+        </div>
+        <div class="studio panel">
+          <div>
+            <h3>Configurer</h3>
+            <div class="templates" id="templates">
+              <button type="button" data-tpl="support">Service client</button>
+              <button type="button" data-tpl="sales">Commercial</button>
+              <button type="button" data-tpl="research">Analyste</button>
+              <button type="button" data-tpl="planner">Planification</button>
+            </div>
+            <form id="agentForm" class="form">
+              <div class="row">
+                <label>Nom<input name="name" maxlength="80" placeholder="Nova" required /></label>
+                <label>Rôle<input name="role" maxlength="120" placeholder="Service client" required /></label>
+              </div>
+              <label><span>Mission <small>en une phrase</small></span><input name="description" maxlength="500" /></label>
+              <label>Consignes<textarea name="system_prompt" rows="5" maxlength="4000" placeholder="Tu réponds aux clients d'une boutique en ligne…" required></textarea></label>
+              <div class="row">
+                <label>Ton
+                  <select name="tone"><option>professionnel</option><option>chaleureux</option><option>dynamique</option><option>concis</option><option>pédagogue</option></select>
+                </label>
+                <label>Créativité : <output id="tempOut">0.7</output>
+                  <input type="range" name="temperature" min="0" max="1" step="0.1" value="0.7" />
+                </label>
+              </div>
+              <button class="btn btn-primary" type="submit">Créer l'agent</button>
+              <p class="form-msg" id="agentMsg" role="status"></p>
+            </form>
+          </div>
+          <div>
+            <h3>Agents créés</h3>
+            <div class="agent-list" id="agentList"><p class="muted">Chargement…</p></div>
+          </div>
+          <div class="console">
+            <div class="console-head"><h3>Parler à l'agent</h3><span class="console-agent" id="consoleAgent"></span></div>
+            <div class="console-body" id="consoleBody" aria-live="polite"><p class="muted">Choisissez un agent dans la liste pour commencer.</p></div>
+            <form class="chat-input" id="consoleForm">
+              <label class="visually-hidden" for="consoleText">Votre message</label>
+              <input id="consoleText" placeholder="Votre message" autocomplete="off" disabled />
+              <button class="btn btn-primary btn-sm" id="consoleSend" disabled>Envoyer</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== À propos ===== -->
+    <section class="section" id="apropos">
+      <div class="wrap about">
+        <figure class="portrait">
+          <img src="assets/younes.jpg" alt="Portrait de Younes Moustahsine" width="912" height="1171" loading="lazy" />
+          <figcaption><b>Younes Moustahsine</b>Ingénieur en IA agentique et entrepreneur</figcaption>
+        </figure>
+        <div>
+          <h2>Je conduis la transformation agentique des entreprises</h2>
+          <p class="lead">Ingénieur et entrepreneur, je fais le lien entre ce que l'IA sait faire aujourd'hui et ce dont votre organisation a réellement besoin.</p>
+          <p class="muted">Je prends en charge un projet d'agent de bout en bout : comprendre le métier, concevoir l'architecture, intégrer l'agent à vos systèmes, le mettre en production et former les équipes qui travailleront avec lui. Mon objectif : des agents qui font gagner du temps dès les premières semaines et que vos équipes ont envie d'utiliser.</p>
+          <div class="hero-actions" style="margin-top:2rem">
+            <a href="#contact" class="btn btn-primary">Parler de votre projet</a>
+            <button class="btn btn-ghost" data-open-assistant>Interroger mon assistant</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-aside">
+          <h2>Parlons de votre projet</h2>
+          <p class="lead">Décrivez le processus que vous voulez confier à un agent. Je lis chaque demande et je réponds personnellement.</p>
+          <p>Besoin d'une réponse immédiate ? Mon assistant connaît mes offres et peut me transmettre une demande de rendez-vous.</p>
+          <div class="hero-actions" style="margin-top:1.5rem"><button class="btn btn-ghost" data-open-assistant>Ouvrir l'assistant</button></div>
+        </div>
+        <form id="contactForm" class="form contact-form panel">
+          <div class="row">
+            <label>Nom et prénom<input name="name" required maxlength="120" autocomplete="name" /></label>
+            <label>E-mail professionnel<input name="email" type="email" required maxlength="160" autocomplete="email" /></label>
+          </div>
+          <div class="row">
+            <label>Entreprise<input name="company" maxlength="160" autocomplete="organization" /></label>
+            <label>Secteur<select name="sector" id="sectorSelect"><option value="">Choisir</option></select></label>
+          </div>
+          <div class="row">
+            <label>Votre demande
+              <select name="type">
+                <option value="meeting">Un rendez-vous</option>
+                <option value="projet">Un projet d'agent IA</option>
+                <option value="partenariat">Un partenariat</option>
+                <option value="autre">Autre chose</option>
+              </select>
+            </label>
+            <label><span>Créneau souhaité <small>facultatif</small></span><input name="preferred_date" type="datetime-local" /></label>
+          </div>
+          <label>Objet<input name="subject" maxlength="200" /></label>
+          <label>Message<textarea name="message" rows="4" maxlength="3000" placeholder="Quel processus voulez-vous confier à un agent ?"></textarea></label>
+          <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
+          <p class="form-msg" id="contactMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span id="year"></span> Younes Moustahsine, ingénieur en IA agentique</span>
+      <a href="espace.html">Mon espace</a>
+    </div>
+  </footer>
+
+  <!-- ===== Assistant ===== -->
+  <button class="assistant-launch" id="assistantLaunch" aria-label="Ouvrir l'assistant de Younes" aria-expanded="false" aria-controls="assistant">
+    <img src="assets/younes.jpg" alt="" /><span class="txt">Une question ?</span><span class="live"></span>
+  </button>
+  <section class="assistant" id="assistant" role="dialog" aria-label="Assistant de Younes Moustahsine">
+    <div class="as-head">
+      <img src="assets/younes.jpg" alt="" />
+      <div><b>Assistant de Younes</b><small>Répond tout de suite et transmet vos demandes à Younes</small></div>
+      <button class="as-close" id="assistantClose" aria-label="Fermer l'assistant">×</button>
+    </div>
+    <div class="as-body" id="assistantBody" aria-live="polite"></div>
+    <div class="as-chips" id="assistantChips">
+      <button>Que proposez-vous pour mon secteur ?</button>
+      <button>Je voudrais un rendez-vous</button>
+      <button>Comment se passe un projet ?</button>
+    </div>
+    <form class="as-input" id="assistantForm">
+      <label class="visually-hidden" for="assistantText">Votre question</label>
+      <input id="assistantText" placeholder="Votre question" autocomplete="off" maxlength="1500" />
+      <button class="btn btn-primary btn-sm">Envoyer</button>
+    </form>
+  </section>
+
+  <script src="js/sectors.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/assistant.js"></script>
+  <script type="module" src="js/scene.js"></script>
+</body>
+</html>
